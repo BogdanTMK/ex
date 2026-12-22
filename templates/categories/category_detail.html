@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ category.name }}</h1>
+<p>{{ category.description }}</p>
+<a href="{% url 'category_edit' category.pk %}">edit</a>
+<a href="{% url 'category_delete' category.pk %}">delete</a>
+<a href="{% url 'category_list' %}">← К списку</a>
+{% endblock %}

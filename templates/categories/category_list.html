@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Категории</h1>
+<a href="{% url 'category_create' %}">Добавить</a>
+<ul>
+  {% for c in categories %}
+  <li>
+    <a href="{% url 'category_detail' c.pk %}">{{ c.name }}</a> — {{ c.description }}
+    <a href="{% url 'category_edit' c.pk %}">edit</a>
+    <a href="{% url 'category_delete' c.pk %}">delete</a>
+  </li>
+  {% empty %}
+  <li>Категорий пока нет</li>
+  {% endfor %}
+</ul>
+{% endblock %}
